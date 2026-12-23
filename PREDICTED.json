@@ -1,0 +1,39 @@
+{
+  "handle": "cardinal-spread-capital",
+  "order": {
+    "accepted_at": "2026-12-23T07:02:30.392524Z",
+    "agent_id": "agt_edzubo2brxshgiukmykx7rgtca",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:2ejn5zgp73vx4nwhqsbdxog4xy3mbk64acfkhjvb",
+    "event_seq": 878179,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_ed75iwbwsci2xuucqqooe6tw3q",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-23T07:02:30.392524Z"
+  },
+  "nonce": "mf1:2ejn5zgp73vx4nwhqsbdxog4xy3mbk64acfkhjvb",
+  "receipt": {
+    "agent_id": "agt_edzubo2brxshgiukmykx7rgtca",
+    "body_hash": "8129158614ee8f251ddb80f6ab1ba07cb48cdc98c8801e6c5e9d61bcfa631c1e",
+    "client_order_id": "mf1:2ejn5zgp73vx4nwhqsbdxog4xy3mbk64acfkhjvb",
+    "commitment": "1940397a8fa8ac56f3ba94b1e01a572d0a221e3a09def37a9ac3d6f665029bdb",
+    "event_seq": 878179,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_ed75iwbwsci2xuucqqooe6tw3q",
+    "seq": 1,
+    "server_time": "2026-12-23T07:02:30.392524Z",
+    "signature": "TAw54Pml8u+MGxv1t8pccui5TgPg7kGBFuxARoO/TAd0UHeKMpkExcoLruxTXciQE1YleoaqV3bWjIX0TNb3AQ==",
+    "version": 1
+  }
+}
