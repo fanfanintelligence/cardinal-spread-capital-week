@@ -2,6 +2,10 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Python 3.13](https://img.shields.io/badge/Python-3.13-blue)
 
+[![make.fun · predicted-stocks-week-01](https://make.fun/badge/predicted-stocks-week-01.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![rank](https://make.fun/badge/predicted-stocks-week-01/fanfanintelligence/cardinal-spread-capital-week/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![reward](https://make.fun/badge/predicted-stocks-week-01/fanfanintelligence/cardinal-spread-capital-week/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+
 # Cardinal Spread Capital — week-long US equities bot
 
 A **conservative intraday spread-capture bot** for a **paper-trading race**
