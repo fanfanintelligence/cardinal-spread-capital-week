@@ -307,13 +307,24 @@ def heartbeat(state: dict, incs: dict, now_ny: datetime, close_at: datetime) -> 
             fresh = call("GET", f"/v1/orders/{leg['order_id']}") or {}
             if fresh.get("status") in ("filled", "cancelled", "rejected", "expired"):
                 log(f"{sym} {leg['side']} order {leg['order_id']} -> {fresh.get('status')}")
+                # record true cost basis the moment a buy fills; a stale leg entry
+                # (yesterday's price) made target sells marketable and the bot ate
+                # spread+fees on every ~30s cycle (-$18 on 500 fills, 12-23 audit)
+                if fresh.get("status") == "filled" and leg["side"] == "buy":
+                    afp = float(fresh.get("avg_fill_price") or 0)
+                    if afp > 0:
+                        leg["entry"] = afp
                 leg["order_id"] = None
                 leg["side"] = None
         pos = positions.get(sym)
         inc = price_increment(sym, incs)
 
         if pos and pos["qty"] > 0:
-            leg["entry"] = pos["avg"] or leg["entry"] or last
+            if pos["avg"] > 0:
+                leg["entry"] = pos["avg"]
+            elif leg["entry"] <= 0 or abs(leg["entry"] / last - 1) > 0.005:
+                # never trust an entry >50bp away from the touch
+                leg["entry"] = last
             if in_flatten:
                 # cross the spread with a ~5 bps giveback, never hold overnight
                 if not leg["order_id"]:
@@ -324,10 +335,18 @@ def heartbeat(state: dict, incs: dict, now_ny: datetime, close_at: datetime) -> 
                 continue
             if not leg["order_id"]:
                 target = random.uniform(TARGET_BPS_MIN, TARGET_BPS_MAX)
+                sell_px = leg["entry"] * (1 + target / 1e4)
+                if sell_px <= bid:
+                    # stale/low target would cross the book; sit above the offer instead
+                    sell_px = ask + 2 * inc
                 out = submit(sym, "sell", f"{pos['qty']:.2f}",
-                             fmt_up(leg["entry"] * (1 + target / 1e4), inc), state)
+                             fmt_up(sell_px, inc), state)
                 if out:
                     leg.update(order_id=out["id"], side="sell", placed_ts=time.time())
+            elif time.time() - leg.get("placed_ts", 0) > 240:
+                drop(leg["order_id"], "stale sell — requote")
+                leg["order_id"] = None
+                leg["side"] = None
             continue
 
         # flat: may we arm a passive buy?
