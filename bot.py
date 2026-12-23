@@ -58,7 +58,7 @@ LOG_PATH = STATE_DIR / "bot.log"
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
 
 SYMBOLS = ("SPY", "AAPL", "NVDA")
-MIN_SPREAD_BPS = 15.0          # only quote passive buys into a wide market
+MIN_SPREAD_BPS = 0.25          # near-always quote passive buys; tight-touch books have <1bp spreads so any higher gate idles the whole session (15 proved unfillable)
 BUY_INSIDE_BPS_MIN, BUY_INSIDE_BPS_MAX = 1.0, 3.0
 TARGET_BPS_MIN, TARGET_BPS_MAX = 8.0, 15.0
 EQUITY_FRACTION = 0.01         # notional cap per position
